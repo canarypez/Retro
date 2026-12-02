@@ -1,0 +1,23 @@
+# Synthetic six-tick observatory downlink
+start cold
+horizon 6
+resource power 12 half 8
+resource coolant 6 half 6
+want archive digest
+reserve archive power=1
+rule boot cold -> online weight 1 power=1
+rule charge online -> online weight 1
+gain charge power=2
+rule calibrate online -> aligned weight 1 power=2 coolant=1
+risk calibrate 1/5 -> online
+rule expose aligned -> packet weight 1 power=2 coolant=2
+duration expose 2
+require expose coolant=3
+rule downlink packet -> archive weight 1 power=3
+risk downlink 1/4 -> packet
+rule compress packet -> digest weight 1 power=1
+rule summary online -> digest weight 1 power=1
+rule quicklook aligned -> digest weight 1 power=1
+rule wait packet -> packet weight 1
+rule keep_archive archive -> archive weight 1
+rule keep_digest digest -> digest weight 1

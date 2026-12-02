@@ -1,7 +1,7 @@
 # Deliver a frame exactly two ticks from now.
 start raw
 horizon 2
-resource power 12 half 1
+resource power 14 half 1
 want full preview
 rule decode raw -> ready weight 1 power=2
 rule render ready -> full weight 1 power=6

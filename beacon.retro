@@ -1,0 +1,13 @@
+start idle
+horizon 3
+resource charge 8 half 2
+want broadcast ping
+reserve broadcast charge=4
+
+rule collect idle -> ready weight 1 charge=2
+duration collect 2
+gain collect charge=4
+rule wide ready -> broadcast weight 1 charge=3
+require wide charge=7
+rule short ready -> ping weight 3 charge=2
+rule pulse ready -> ping weight 1 charge=1

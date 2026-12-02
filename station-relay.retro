@@ -1,0 +1,5 @@
+include station.retro
+# Orbital relay contact opens only on the final tick.
+rule relay packet -> archive weight 1 power=4
+window relay 5 5
+risk relay 1/10 -> packet

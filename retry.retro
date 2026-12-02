@@ -1,0 +1,11 @@
+# A failed first attempt leaves time for one retry.
+start ready
+horizon 2
+resource power 6 half 1
+want delivered
+rule send ready -> delivered weight 1 power=2
+risk send 1/4 -> ready
+rule hold delivered -> delivered weight 1
+rule slow ready -> delivered weight 1 power=1
+duration slow 2
+risk slow 1/10 -> lost
