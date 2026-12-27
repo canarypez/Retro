@@ -1,0 +1,15 @@
+# Costs and risks are illustrative. The Python adapter supplies observed outcomes.
+start incoming
+want clean sampled
+horizon 2 by
+resource credit 10 half 100
+
+rule check_header incoming -> ready weight 1 credit=1
+risk check_header 1/20 -> rejected
+
+rule full_scan ready -> clean weight 1 credit=7
+risk full_scan 1/5 -> rejected
+rule sample_scan ready -> sampled weight 1 credit=2
+risk sample_scan 1/10 -> rejected
+bind full_scan scan
+bind sample_scan scan

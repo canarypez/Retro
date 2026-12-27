@@ -38,7 +38,10 @@ class RetroTests(unittest.TestCase):
                     paths[state][path] = p
                 for i, (src, dst, cost, gain, guard, ticks, first) in enumerate(actions):
                     if state == src and first <= tick and tick + ticks <= horizon and p >= max(cost, guard):
-                        forward(dst, tick + ticks, (p-cost)*2**(-ticks/2)+gain, path+(f"r{i}",))
+                        balance = p - cost
+                        for _ in range(ticks):
+                            balance *= 2**(-1/2)
+                        forward(dst, tick + ticks, balance+gain, path+(f"r{i}",))
 
             forward("a", 0, initial, ())
             expected = next((g for g in paths if paths[g]), None)
@@ -63,8 +66,8 @@ class RetroTests(unittest.TestCase):
         self.assertEqual(retro.solve(p, random.Random(0))[3], ("pause", "go"))
         with self.assertRaises(retro.SearchLimit):
             retro.policy(p, limits=retro.Budget(1, 10))
-        for fragment, message in [("ruel x", "did you mean 'rule'"), ("horizon 101", "0..100"),
-                                  ("rule x a -> a weight 1\nrule x b -> a weight 1", "first declared at line 1")]:
+        for fragment, message in [("ruel x", "did you mean 'rule'"), ("horizon 1001", "0..1000"),
+                                  ("rule x a -> a weight 1\nrule x b -> a weight 1", "first declared at <string>:1")]:
             with self.assertRaisesRegex(ValueError, message):
                 retro.parse(fragment)
 

@@ -1,0 +1,6 @@
+# Euclid's algorithm, defined for integer inputs including zero.
+fn gcd a b = if (eq $b 0) (abs (idiv $a 1)) (gcd $b (mod $a $b))
+
+# Stable merge sort; each recursive call consumes at most half the input.
+fn merge_sort xs = if (lt (length $xs) 2) $xs (sort_halves $xs (idiv (length $xs) 2))
+fn sort_halves xs mid = merge_sorted (merge_sort (take $xs $mid)) (merge_sort (drop $xs $mid))

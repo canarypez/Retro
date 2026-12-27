@@ -1,0 +1,24 @@
+# An edge station has one long wait before a scheduled uplink.
+# The assigned relay determines the probability of publishing the full archive.
+names strict
+start waiting
+horizon 1000 by
+want archived digest
+resource power 8 half 1000
+resource uplink 4 half 1000
+resource buffer 4 half 1000
+resource credits 4 half 1000
+
+wait sleep waiting
+window sleep 0 996
+rule assign waiting -> east weight 1 credits=1
+window assign 997 997
+risk assign 1/2 -> west
+
+rule full_east east -> archived weight 1 power=3 uplink=1
+risk full_east 1/10 -> retry
+rule full_west west -> archived weight 1 power=3 uplink=1
+risk full_west 1/5 -> retry
+rule compact_east east -> digest weight 1 power=1 buffer=1
+rule compact_west west -> digest weight 1 power=1 buffer=1
+rule resend_summary retry -> digest weight 1 buffer=1

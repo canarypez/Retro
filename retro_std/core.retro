@@ -1,0 +1,7 @@
+# Pure functions written in Retro. Arguments are local; values are immutable.
+fn sum xs = fold add 0 $xs
+fn mean xs = div (sum $xs) (length $xs)
+fn square x = mul $x $x
+fn sum_squares xs = sum (map square $xs)
+fn clamp x lo hi = if (lt $x $lo) $lo (if (lt $hi $x) $hi $x)
+fn contains_sorted xs needle = if (lt (lower_bound $xs $needle) (length $xs)) (eq (at $xs (lower_bound $xs $needle)) $needle) (eq 0 1)

@@ -1,0 +1,15 @@
+# Three ways to finish an archive before the backup window closes.
+start pending
+want archived
+horizon 3 by
+resource energy 12 half 20
+resource bandwidth 8 half 20
+resource scratch 6 half 10
+reserve archived scratch=1
+rule stream pending -> archived weight 1 energy=2 bandwidth=6 scratch=1
+risk stream 1/4 -> pending
+rule compress pending -> archived weight 1 energy=6 bandwidth=2 scratch=3
+duration compress 2
+risk compress 1/10 -> pending
+rule stage pending -> archived weight 1 energy=3 bandwidth=3 scratch=7
+risk stage 1/8 -> pending

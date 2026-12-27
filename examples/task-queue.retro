@@ -1,0 +1,7 @@
+names strict
+let jobs = queue "index" "publish"
+worklist $jobs
+horizon 4 by
+attempt quick index duration 1 success 3/4
+attempt careful index duration 2 success 99/100
+attempt upload publish duration 2 success 1

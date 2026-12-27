@@ -1,0 +1,20 @@
+# All resource ports and costs are supplied by the calling model.
+component verified_copy pool write audit ticks miss remaining
+requires %pool=%write
+rule copy entry -> written weight 1 %pool=%write
+duration copy %ticks
+rule verify written -> success weight 1 %pool=%audit
+risk verify %miss -> failure
+ensures success %pool=%remaining
+end
+
+# Adapt any component with the verified_copy argument signature.
+component retry_once task pool write audit ticks miss remaining
+use first %task entry success retry %pool %write %audit %ticks %miss %remaining
+use second %task retry success failure %pool %write %audit %ticks %miss %remaining
+end
+
+component fallback primary alternate pool write audit ticks miss remaining alt_write alt_audit alt_ticks alt_miss
+use preferred %primary entry success degraded %pool %write %audit %ticks %miss %remaining
+use backup %alternate degraded success failure %pool %alt_write %alt_audit %alt_ticks %alt_miss %remaining
+end

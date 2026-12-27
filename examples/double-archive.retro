@@ -1,0 +1,7 @@
+include std:planning
+start ready
+want protected
+horizon 6 by
+resource energy 6 half 100
+use local verified_copy ready local_ok failed energy 2 1 1 1/4 0
+use remote fallback local_ok protected failed verified_copy verified_copy energy 2 1 1 1/4 0 1 1 1 1/2

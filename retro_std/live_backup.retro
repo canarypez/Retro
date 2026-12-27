@@ -1,0 +1,13 @@
+# One action includes copying, reading back and publishing a verified file.
+start empty
+want both left right
+horizon 5 by
+resource energy 10 half 100
+rule first_left empty -> left weight 1 energy=3
+risk first_left 1/10 -> empty
+rule first_right empty -> right weight 1 energy=4
+risk first_right 1/5 -> empty
+rule add_right left -> both weight 1 energy=4
+risk add_right 1/5 -> left
+rule add_left right -> both weight 1 energy=3
+risk add_left 1/10 -> right

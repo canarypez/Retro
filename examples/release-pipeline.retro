@@ -1,0 +1,16 @@
+names strict
+fn add_margin margin = lambda x (add $x $margin)
+let provision = add_margin 2
+let jobs = queue "publish" "index" "audit"
+let initial_energy = call $provision 8
+emit initial_energy
+worklist $jobs
+horizon 5 by
+resource energy $initial_energy half 100
+depends publish on index audit
+retries index 2
+retries audit 0
+schedule choose
+attempt quick index duration 1 success 3/4 energy=1
+attempt verify audit duration 1 success 1 energy=1
+attempt release publish duration 1 success 1 energy=1

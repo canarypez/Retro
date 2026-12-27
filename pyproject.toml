@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retro-planner"
-version = "0.3.0"
+version = "1.9.0"
 description = "Finite-horizon planning with decaying resources"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,10 +28,22 @@ classifiers = [
 
 [project.scripts]
 retro = "retro:main"
+retro-query = "retro_query:main"
+retro-proof = "retro_proof:main"
+retro-run = "retro_run:main"
+retro-session = "retro_runtime:main"
+retro-scale = "retro_scale:main"
+
+[project.gui-scripts]
+retro-dispatch = "dispatch:main"
 
 [project.urls]
 Homepage = "https://github.com/canarypez/Retro"
 Source = "https://github.com/canarypez/Retro"
 
 [tool.setuptools]
-py-modules = ["retro"]
+py-modules = ["retro", "retro_query", "retro_proof", "retro_run", "retro_runtime", "retro_scale", "dispatch", "dispatch_core", "dispatch_ui"]
+packages = ["retro_std"]
+
+[tool.setuptools.package-data]
+retro_std = ["*.retro"]

@@ -1,0 +1,23 @@
+# Verify a typed cost estimate, then compile a reusable delivery policy.
+names strict
+record Parcel units priority
+signature transfer_cost Parcel number -> number
+fn transfer_cost parcel rate = mul (get $parcel "units") $rate
+signature rush Parcel -> bool
+fn rush parcel = eq (get $parcel "priority") "urgent"
+let order = Parcel 3 "urgent"
+let charge = transfer_cost $order 3/2
+let deadline = if (rush $order) 2 4
+param deadline integer
+emit charge deadline
+
+start waiting
+horizon $deadline by
+resource power 9 half 10
+want delivered delayed
+rule direct waiting -> delivered weight 1 power=$charge
+bind direct ship
+risk direct 1/5 -> retry
+rule retry_delivery retry -> delivered weight 1 power=3
+bind retry_delivery ship
+risk retry_delivery 1/4 -> delayed

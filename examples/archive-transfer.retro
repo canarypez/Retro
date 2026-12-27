@@ -1,0 +1,17 @@
+# Moving a frozen climate-sample archive during a planned freezer outage.
+# Synthetic planning assumptions. One tick is five minutes.
+start packing
+horizon 96 by
+resource cold 14 half 160
+want received
+reserve received cold=3
+rule inventory packing -> dock weight 1
+duration inventory 90
+rule scheduled dock -> received weight 1 cold=2
+duration scheduled 2
+window scheduled 90 90
+risk scheduled 1/4 -> dock
+rule courier dock -> received weight 1 cold=5
+duration courier 4
+window courier 90 92
+risk courier 1/20 -> missed

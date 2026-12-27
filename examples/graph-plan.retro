@@ -1,0 +1,18 @@
+names strict
+# Both a pure graph query and an executable Retro plan.
+let cities = list "depot" "hub" "lab"
+let roads = list (edge "depot" "lab" 8) (edge "depot" "hub" 2) (edge "hub" "lab" 3)
+let network = graph $cities $roads
+let route = shortest $network "depot" "lab"
+let travel = cost $route
+let steps = path $route
+let reachable = bfs $network "depot"
+let order = toposort $network
+emit travel steps reachable order
+
+start ready
+horizon 5
+want delivered
+resource charge 8 half 10
+rule drive ready -> delivered weight 1 charge=$travel
+duration drive $travel

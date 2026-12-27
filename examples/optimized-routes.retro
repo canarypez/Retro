@@ -1,0 +1,25 @@
+# A router chooses the region. The two uploads have different handlers
+# but the same cost, deadline and chance of falling back to a preview.
+names strict
+let charge = add 1 (div 2 2)
+start queued
+horizon 3 by
+want published preview
+resource power 8 half 10
+resource staging 10 half 6
+reserve published power=1
+
+rule assign queued -> east weight 1 staging=2
+risk assign 1/2 -> west
+rule upload_east east -> checking weight 1 power=$charge
+bind upload_east send_east
+rule upload_west west -> checking weight 3 power=$charge
+bind upload_west send_west
+rule validate checking -> published weight 1 power=1
+risk validate 1/5 -> preview
+
+# East is first reached at tick 1, after the express service closes.
+rule express east -> published weight 1
+window express 0 0
+# This service has no incoming route from the declared start.
+rule offsite old_site -> published weight 1

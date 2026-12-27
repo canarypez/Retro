@@ -11,3 +11,4 @@ dist/
 htmlcov/
 .DS_Store
 Thumbs.db
+.retro-cache/

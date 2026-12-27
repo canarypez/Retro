@@ -1,0 +1,25 @@
+names strict
+include std:core
+include std:algorithms
+include std:interval
+
+let samples = list 7 1/2 3 2
+let ordered = merge_sort $samples
+let average = mean $samples
+let found = contains_sorted $ordered 3
+fn positive x = lt 0 $x
+let positives = filter positive (list -1 0 2 4)
+
+let initial = stack "parse" "plan"
+let undo = push $initial "execute"
+let latest = top $undo
+let restored = top (pop $undo)
+let pending = enqueue (queue "first" "second") "third"
+let after_first = front (dequeue $pending)
+emit ordered average found positives latest restored pending after_first
+
+let divisor = gcd 84 30
+let morning = Interval 8 12
+let afternoon = shift $morning 5
+let open_at_13 = covers $afternoon 13
+emit divisor afternoon open_at_13

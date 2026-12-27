@@ -1,0 +1,6 @@
+include std:planning
+start ready
+want protected
+horizon 4 by
+resource energy 6 half 100
+use backup retry_once ready protected failed verified_copy energy 2 1 1 1/4 0

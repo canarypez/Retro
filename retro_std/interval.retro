@@ -1,0 +1,5 @@
+# Half-open intervals [start, end). Callers supply start <= end.
+record Interval start end
+fn span i = sub (get $i "end") (get $i "start")
+fn covers i x = if (lt $x (get $i "start")) (eq 0 1) (lt $x (get $i "end"))
+fn shift i delta = Interval (add (get $i "start") $delta) (add (get $i "end") $delta)
